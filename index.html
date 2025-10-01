@@ -1,0 +1,432 @@
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Trung Thu Tình Yêu</title>
+    <!-- Tải Tailwind CSS để hỗ trợ thiết kế Responsive và đẹp mắt -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Thiết lập font chữ và màu nền chính */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f20; /* Màu nền đêm tối */
+            overflow: hidden; /* Ngăn cuộn trang */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- Bầu Trời Sao CSS Trick --- */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        /* Tạo những ngôi sao nhỏ bằng box-shadow */
+        .stars-small {
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            box-shadow: 
+                /* Tạo ngẫu nhiên nhiều ngôi sao */
+                30px 40px #fff, 70px 90px #fff, 110px 10px #fff, 150px 70px #fff, 190px 40px #fff, 
+                230px 90px #fff, 270px 20px #fff, 310px 60px #fff, 350px 10px #fff, 390px 80px #fff,
+                430px 30px #fff, 470px 100px #fff, 510px 50px #fff, 550px 10px #fff, 590px 70px #fff,
+                630px 20px #fff, 670px 90px #fff, 710px 40px #fff, 750px 10px #fff, 790px 60px #fff,
+                830px 100px #fff, 870px 50px #fff, 910px 10px #fff, 950px 80px #fff, 990px 30px #fff;
+            animation: twinkle 10s linear infinite;
+        }
+        
+        .stars-small::before {
+            content: "";
+            position: absolute;
+            top: 200px;
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            box-shadow: 
+                /* Thêm lớp sao thứ 2 */
+                -200px 50px #fff, -160px 10px #fff, -120px 80px #fff, -80px 30px #fff, -40px 10px #fff,
+                0px 60px #fff, 40px 10px #fff, 80px 40px #fff, 120px 90px #fff, 160px 20px #fff,
+                200px 70px #fff, 240px 0px #fff, 280px 50px #fff, 320px 10px #fff, 360px 80px #fff;
+            animation: twinkle 12s linear infinite reverse;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.3; }
+        }
+        
+        /* --- TRĂNG KHUYẾT VÀ CẶP ĐÔI (Sử dụng SVG đã tinh chỉnh) --- */
+        .moon-container {
+            position: absolute;
+            top: 15vh; /* Nâng trăng lên cao hơn để làm nền */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15; 
+            width: 300px; /* Kích thước trăng lớn */
+            height: 300px;
+            pointer-events: none;
+        }
+        /* Hình Khuyết Lớn (Vầng Trăng Chính) */
+        .moon-container::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #fff8e1; /* Màu trăng sáng */
+            box-shadow: 0 0 80px rgba(255, 255, 255, 0.9);
+            transform: rotate(30deg); /* Nghiêng trăng */
+        }
+        /* Vùng che phủ tạo hình khuyết */
+        .moon-container::after {
+            content: '';
+            position: absolute;
+            top: 5%;
+            left: 5%;
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            background: #0b0f20; /* Màu nền để tạo hình khuyết */
+            transform: translate(30%, 5%) scale(0.9) rotate(30deg); 
+        }
+
+        /* Vị trí của SVG Cặp đôi */
+        .couple-svg-wrapper {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            /* Không xoay wrapper để dễ căn chỉnh cặp đôi */
+        }
+        
+        /* SVG Cặp Đôi Ngồi Ngắm Trăng */
+        #couple-silhouette {
+            position: absolute;
+            top: 5%; /* Nâng HẲN cặp đôi lên cao hơn, tách khỏi trăng */
+            left: 50%;
+            transform: translateX(-50%) scale(0.65); /* Phóng to và căn giữa */
+            z-index: 30; /* Đảm bảo cặp đôi luôn nổi bật */
+        }
+        
+        /* Điều chỉnh đường nét của SVG */
+        #couple-silhouette path, #couple-silhouette rect, #couple-silhouette circle {
+            fill: black;
+            stroke: none;
+        }
+        
+        /* --- Đèn Lồng Animation --- */
+        .lantern {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #ffaa33; /* Màu cam vàng */
+            border-radius: 50% / 60px 60px 20px 20px; /* Hình dạng đèn lồng đơn giản */
+            box-shadow: 0 0 15px #ffd700; /* Hiệu ứng phát sáng */
+            cursor: pointer;
+            z-index: 20;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .lantern::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 5px;
+            background-color: #ff7700;
+            border-radius: 5px;
+        }
+
+        @keyframes floatUp {
+            0% { 
+                transform: translateY(100vh) scale(0.8) rotate(var(--r)); 
+                opacity: 0; 
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(-20vh) scale(1.2) rotate(var(--r)); 
+                opacity: 0; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bầu Trời Sao -->
+    <div class="stars">
+        <div class="stars-small"></div>
+    </div>
+
+    <!-- TRĂNG KHUYẾT VÀ CẶP ĐÔI (Sử dụng SVG chi tiết) -->
+    <div class="moon-container">
+        <!-- Vùng chứa SVG Cặp Đôi -->
+        <div class="couple-svg-wrapper">
+            <svg id="couple-silhouette" width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                
+                <!-- Chân đế (Đại diện cho mặt đất/đám mây họ đang ngồi) -->
+                <path d="M 40 180 Q 100 170, 160 180 L 160 200 L 40 200 Z" fill="#000"/>
+
+                <!-- Người thứ nhất (Anh/Em - Bên trái) -->
+                <!-- Thân (Ngồi) -->
+                <rect x="55" y="115" width="30" height="65" fill="#000"/>
+                <!-- Đầu -->
+                <circle cx="70" cy="100" r="15" fill="#000"/>
+                
+                <!-- Người thứ hai (Em/Anh - Bên phải) -->
+                <!-- Thân (Ngồi, nhỏ hơn và gần hơn) -->
+                <rect x="80" y="125" width="25" height="55" fill="#000"/>
+                <!-- Đầu (Tựa sát vào vai người kia) -->
+                <circle cx="90" cy="110" r="13" fill="#000"/>
+
+                <!-- Cánh tay quàng qua vai (chi tiết lãng mạn) -->
+                <path d="M 85 120 L 105 105 L 100 130 Z" fill="#000"/>
+                
+                <!-- Bàn tay nắm hoặc tựa trên gối -->
+                <rect x="65" y="160" width="40" height="5" fill="#000"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Tiêu đề chính -->
+    <div class="absolute top-3/4 md:top-3/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold text-yellow-300 drop-shadow-lg p-2 rounded-lg" 
+            style="text-shadow: 0 0 10px #ffcc00, 0 0 20px #ff9900;">
+            TRUNG THU YÊU THƯƠNG
+        </h1>
+        <p class="text-xl md:text-2xl text-white mt-4 italic">
+            Chúc Tình Yêu Của Anh/Em Luôn Rạng Rỡ Như Ánh Trăng
+        </p>
+        <button id="guideBtn" class="mt-8 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-full shadow-lg transition duration-300">
+            Xem Hướng Dẫn Cá Nhân Hóa
+        </button>
+    </div>
+
+    <!-- Container cho Đèn Lồng (Sẽ được thêm bằng JS) -->
+    <div id="lantern-container" class="absolute inset-0 z-10 pointer-events-none"></div>
+
+    <!-- Modal Hiển Thị Lời Chúc và Hình Ảnh -->
+    <div id="message-modal" class="fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-4 hidden transition-opacity duration-300 opacity-0" aria-modal="true" role="dialog">
+        <div class="bg-white p-6 md:p-8 rounded-xl shadow-2xl max-w-lg w-full transform scale-95 transition-transform duration-300">
+            <h2 id="modal-title" class="text-3xl font-bold text-indigo-700 mb-4 text-center">Lời Chúc Ngọt Ngào</h2>
+            
+            <p id="modal-wish" class="text-gray-700 text-lg mb-6 text-center italic">
+                (Lời chúc sẽ hiển thị ở đây)
+            </p>
+
+            <!-- Khu vực Hình Ảnh -->
+            <div id="modal-images" class="grid grid-cols-3 gap-3 mb-6">
+                <!-- Hình ảnh sẽ được thêm vào đây -->
+            </div>
+
+            <p class="text-sm text-center text-gray-500 mt-2">
+                "Hạnh phúc là khi được cùng em ngắm trăng rằm."
+            </p>
+
+            <button onclick="closeModal()" class="w-full mt-6 px-4 py-3 bg-yellow-500 hover:bg-yellow-600 text-white font-semibold rounded-lg transition duration-300 shadow-md">
+                Đóng
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Hướng Dẫn Cá Nhân Hóa -->
+    <div id="guide-modal" class="fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-4 hidden transition-opacity duration-300 opacity-0">
+        <div class="bg-white p-6 md:p-8 rounded-xl shadow-2xl max-w-xl w-full">
+            <h2 class="text-2xl font-bold text-red-600 mb-4 text-center">Hướng Dẫn Cá Nhân Hóa</h2>
+            <p class="text-gray-700 mb-4">Để làm cho trang web này trở nên ý nghĩa hơn, bạn hãy:</p>
+            
+            <ol class="list-decimal list-inside space-y-3 text-gray-700">
+                <li>Tìm trong mã nguồn (file HTML này) hai biến JavaScript sau:
+                    <ul class="list-disc list-inside ml-4 mt-2">
+                        <li class="font-mono bg-gray-100 p-1 rounded">`WISHES`</li>
+                        <li class="font-mono bg-gray-100 p-1 rounded">`IMAGE_URLS`</li>
+                    </ul>
+                </li>
+                <li><strong class="text-indigo-600">Thay đổi Lời Chúc:</strong> Chỉnh sửa mảng `WISHES` để thêm những lời chúc Trung Thu ngọt ngào của riêng bạn. Mỗi lời chúc sẽ xuất hiện khi nhấn vào một đèn lồng.</li>
+                <li><strong class="text-indigo-600">Thêm Hình Ảnh:</strong> Thay thế các URL ảnh placeholder trong mảng `IMAGE_URLS` bằng các đường link (URL) ảnh của người yêu bạn. (Bạn có thể tải ảnh lên các dịch vụ như Imgur, Google Photos rồi lấy link trực tiếp).</li>
+            </ol>
+
+            <p class="text-sm text-red-500 mt-4 italic">
+                Lưu ý: Bạn cần mở file này bằng trình soạn thảo văn bản (như VS Code, Notepad, Sublime Text) để chỉnh sửa mã nguồn.
+            </p>
+
+            <button onclick="closeGuideModal()" class="w-full mt-6 px-4 py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-lg">
+                Đã Hiểu, Cảm Ơn!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================================
+        // KHU VỰC CẦN CHỈNH SỬA: Lời Chúc và Hình Ảnh
+        // ==========================================================
+
+        // 1. THAY THẾ LỜI CHÚC (Thêm hoặc bớt tùy ý)
+        const WISHES = [
+            "Trung Thu này, em hãy cứ cười thật tươi, vì nụ cười của em còn đẹp hơn cả ánh trăng rằm!",
+            "Chúc Tình Yêu của anh/em một mùa Trung Thu an lành, ngọt ngào và luôn là cô bé/anh chàng đáng yêu nhất trong lòng anh/em.",
+            "Trăng rằm tháng Tám có chú Cuội, còn cuộc đời anh/em có em! Yêu em nhiều!",
+            "Nhấn vào đây để nhận thêm một nụ hôn ảo từ anh/em nhé! Chúc em luôn hạnh phúc và ấm áp.",
+            "Nguyện ước đêm Trung Thu là thấy em vui vẻ mỗi ngày. Cảm ơn em đã đến bên anh/em.",
+            "Chúc em luôn xinh đẹp, công việc thuận lợi, và mọi điều tốt lành sẽ đến. Happy Mid-Autumn Festival!",
+        ];
+
+        // 2. THAY THẾ CÁC URL HÌNH ẢNH CÁ NHÂN CỦA CÔ ẤY
+        // Dùng 3 ảnh đẹp nhất của cô ấy, hoặc ảnh chụp chung của hai bạn.
+        // CÁCH LÀM: Thay thế link placeholder (https://placehold.co/...) bằng link ảnh thật của bạn.
+        const IMAGE_URLS = [
+            "https://placehold.co/100x100/696969/ffffff?text=Anh+Yeu+Em+nhieu", // Thay thế link này
+            "https://placehold.co/100x100/696969/ffffff?text=Anh+Yeu+Em+", // Thay thế link này
+            "https://placehold.co/100x100/696969/ffffff?text=Anh+Yeu+Em+nho+em"  // Thay thế link này
+        ];
+
+        // ==========================================================
+        // KẾT THÚC KHU VỰC CẦN CHỈNH SỬA
+        // ==========================================================
+
+        const MAX_LANTERNS = 20; // Số lượng đèn lồng tối đa
+        const lanternContainer = document.getElementById('lantern-container');
+        const modal = document.getElementById('message-modal');
+        const guideModal = document.getElementById('guide-modal');
+        const guideBtn = document.getElementById('guideBtn');
+        const wishes = [...WISHES]; // Sao chép mảng để sử dụng
+
+        /**
+         * Tạo và thêm một đèn lồng với hoạt ảnh ngẫu nhiên.
+         */
+        function createLantern() {
+            const lantern = document.createElement('div');
+            lantern.classList.add('lantern', 'pointer-events-auto'); // Quan trọng: Bật lại pointer-events cho đèn lồng
+            
+            // Vị trí và thời gian bay ngẫu nhiên
+            const startX = Math.random() * 100; // 0% đến 100% chiều rộng
+            const duration = 10 + Math.random() * 10; // 10s đến 20s
+            const delay = Math.random() * 5; // Độ trễ 0s đến 5s
+            const driftX = 10 * (Math.random() - 0.5); // Độ lệch ngang -5% đến 5%
+            const rotation = 2 * (Math.random() - 0.5); // Xoay nhẹ -1deg đến 1deg
+
+            lantern.style.left = `${startX}vw`;
+            lantern.style.animation = `floatUp ${duration}s linear ${delay}s infinite`;
+            lantern.style.setProperty('--x-drift', `${driftX}vw`);
+            lantern.style.setProperty('--r', `${rotation}deg`);
+
+            // Xử lý sự kiện click
+            lantern.addEventListener('click', showRandomWish);
+            
+            lanternContainer.appendChild(lantern);
+        }
+
+        /**
+         * Hiển thị modal với lời chúc ngẫu nhiên.
+         */
+        function showRandomWish() {
+            if (wishes.length === 0) {
+                // Nếu hết lời chúc, thêm lại tất cả để có thể click tiếp
+                wishes.push(...WISHES);
+            }
+            
+            // Chọn một lời chúc ngẫu nhiên
+            const randomIndex = Math.floor(Math.random() * wishes.length);
+            const selectedWish = wishes.splice(randomIndex, 1)[0]; // Xóa và lấy lời chúc
+            
+            // Cập nhật nội dung Modal
+            document.getElementById('modal-wish').textContent = selectedWish;
+            
+            // Cập nhật hình ảnh
+            const imagesDiv = document.getElementById('modal-images');
+            imagesDiv.innerHTML = ''; // Xóa ảnh cũ
+            IMAGE_URLS.forEach(url => {
+                const imgContainer = document.createElement('div');
+                imgContainer.classList.add('relative', 'aspect-square', 'overflow-hidden', 'rounded-xl', 'shadow-md');
+                
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = "Hình ảnh người yêu";
+                img.classList.add('object-cover', 'w-full', 'h-full', 'transition', 'duration-300', 'hover:scale-105');
+                
+                // Thêm fallbacks cho hình ảnh
+                img.onerror = function() {
+                    this.onerror=null; 
+                    this.src = "https://placehold.co/100x100/333333/ffffff?text=Loi+Anh"; 
+                };
+
+                imgContainer.appendChild(img);
+                imagesDiv.appendChild(imgContainer);
+            });
+
+            // Hiển thị Modal
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('scale-95');
+            }, 10);
+        }
+
+        /**
+         * Đóng Modal
+         */
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        /**
+         * Mở Modal Hướng Dẫn
+         */
+        guideBtn.addEventListener('click', () => {
+            guideModal.classList.remove('hidden');
+            setTimeout(() => {
+                guideModal.classList.remove('opacity-0');
+            }, 10);
+        });
+
+        /**
+         * Đóng Modal Hướng Dẫn
+         */
+        function closeGuideModal() {
+            guideModal.classList.add('opacity-0');
+            setTimeout(() => {
+                guideModal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Khởi tạo đèn lồng
+        window.onload = function() {
+            for (let i = 0; i < MAX_LANTERNS; i++) {
+                createLantern();
+            }
+            // Thiết lập sự kiện đóng modal khi nhấn ESC hoặc click ra ngoài
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            guideModal.addEventListener('click', (e) => {
+                if (e.target === guideModal) {
+                    closeGuideModal();
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === "Escape") {
+                    closeModal();
+                    closeGuideModal();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
